@@ -3,7 +3,7 @@
     "title": "Adam J.",
     "name": "Adam J.",
     "lang": "pt-BR",
-    "description": "teste"
+    "description": "Adam's portfolio"
   },
   "theme": {
     "toggle": "☾ Escuro / ☀ Claro"
@@ -11,33 +11,33 @@
   "hero": {
     "handle": "@adamjeiel",
     "quote": "“Muito bom em criar problemas, melhor ainda em solucionar.”",
-    "intro": "teste 2"
+    "intro": "O mais importante não é de onde saímos, e sim pra onde estamos indo."
   },
   "about": {
     "label": "Sobre",
-    "title": "Sobre mim",
+    "title": "Quem eu sou?",
     "chips": [
       { "label": "Design", "color": "orange" },
       { "label": "Escrita", "color": "blue" },
       { "label": "Programação", "color": "green" },
       { "label": "Indústria", "color": "yellow" }
     ],
-    "lead": "Sou trabalhador da indústria, e é de lá que vem o hábito de olhar para um problema até ele fazer sentido. [TEXTO REAL]",
+    "lead": "Não é só meu emprego que me define.",
     "paragraphs": [
-      "Fora do currículo comum, faço design, escrevo e programo. Este site reúne o que não cabe numa folha A4. [TEXTO REAL: o que você faz.]",
-      "[TEXTO REAL: o que você busca, com quem gosta de trabalhar, como falar com você.]"
+      "Quanto mais o tempo passa mais deixamos nosso trabalho interferir na nossa identidade",
+      "Mas somos muito mais do que o que fazemos das 7 às 17."
     ]
   },
   "apps": {
     "label": "Aplicativos",
-    "title": "O que eu programo",
+    "title": "O que eu faço quando eu não preciso provar nada pra ninguém?",
     "prevLabel": "App anterior",
     "nextLabel": "Próximo app",
     "items": [
       {
         "title": "Mathix",
-        "description": "[DESCRIÇÃO CURTA: uma ou duas frases sobre o app.]",
-        "tags": ["[STACK]", "[STACK]"],
+        "description": "Um app de notas para linux focado em matemática",
+        "tags": ["[PYTHON]", "[QT]"],
         "url": "https://github.com/adamjeiel/mathix",
         "linkLabel": "Ver no GitHub ↗",
         "color": "blue",
@@ -46,9 +46,9 @@
         "placeholder": "Print do app 01 (Mathix)"
       },
       {
-        "title": "[App 2]",
-        "description": "[DESCRIÇÃO CURTA]",
-        "tags": ["[STACK]", "[STACK]"],
+        "title": "Lap",
+        "description": "App de análise de laptime de simracing",
+        "tags": ["PYTHON", "[STACK]"],
         "url": "https://github.com/adamjeiel",
         "linkLabel": "Ver no GitHub ↗",
         "color": "orange",
@@ -70,7 +70,7 @@
     ]
   },
   "creations": {
-    "label": "Design e escrita",
+    "label": "Design",
     "title": "O que eu crio",
     "items": [
       { "caption": "Design · [legenda]" },
@@ -87,7 +87,7 @@
     "label": "Contato",
     "title": "Vamos conversar?",
     "subtitle": "DESIGN · ESCRITA · PROGRAMAÇÃO",
-    "email": "[SEU E-MAIL]",
+    "email": "adamjdemetrio@gmail.com",
     "githubLabel": "github.com/adamjeiel",
     "githubUrl": "https://github.com/adamjeiel",
     "phone": "[TELEFONE / OPCIONAL]",
