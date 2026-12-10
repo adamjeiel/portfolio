@@ -24,8 +24,8 @@
     ],
     "lead": "Não é só meu emprego que me define.",
     "paragraphs": [
-      "Quanto mais o tempo passa mais deixamos nosso trabalho interferir na nossa identidade",
-      "Mas somos muito mais do que o que fazemos das 7 às 17."
+      "Tem coisa que não cabe no currículo, no linkedin, nas conversas com os amigos, pra isso eu criei esse lugar. Tanta coisa que tenho interesse, que assisto, jogo, procuro, escuto, mas não falo. Tantas coisas que definem quem somos de verdade e acabam por não ser ditas.",
+      "Aqui é onde eu mostro as coisas que penso antes de dormir, que sonho nas soluções, as sarnas que procuro pra me coçar. Nada tem um objetivo estritamente prático, estético, comercial."
     ]
   },
   "apps": {
@@ -41,7 +41,7 @@
         "url": "https://github.com/adamjeiel/mathix",
         "linkLabel": "Ver no GitHub ↗",
         "color": "blue",
-        "image": "",
+        "image": "images/mathix-screenshot.png",
         "imageAlt": "Print do app Mathix",
         "placeholder": "Print do app 01 (Mathix)"
       },
