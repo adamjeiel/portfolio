@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Adam J.</title>
+<meta name="description" content="Site pessoal de Adam J.: trabalhador da indústria que faz design, escrita e programação.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Adam J.">
+<meta property="og:description" content="Design, escrita e programação. Complemento de currículo.">
+<meta name="theme-color" content="#fbf1c7">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Lora:ital,wght@0,600;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="script.js"></script>
+</head>
+<body>
+<svg class="defs" width="0" height="0" aria-hidden="true"><defs>
+<filter id="ph" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="9" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="1" seed="7" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 0 0 0 -3.6" result="s"/><feComposite in="d" in2="s" operator="in"/></filter>
+<pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="2.3" fill="currentColor"/></pattern>
+<pattern id="ck" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="currentColor"/><rect x="10" y="10" width="10" height="10" fill="currentColor"/></pattern>
+<mask id="mc"><rect width="400" height="160" fill="#fff"/><g fill="none" stroke="#000" stroke-width="5"><circle cx="95" cy="118" r="19" stroke-width="6"/><circle cx="285" cy="118" r="19" stroke-width="6"/><path d="M128 84v26M232 62v20M60 98v14M300 40v10"/></g><g stroke="#fff" stroke-width="6"><path d="M95 94v48M71 118h48M285 94v48M261 118h48"/></g></mask>
+<symbol id="car" viewBox="0 0 400 160"><g fill="currentColor" mask="url(#mc)"><path d="M30 108L110 96L170 80L215 62H250L262 80L330 88V108Z"/><path d="M318 40h58v10h-58zM340 50h8v38h-8z"/><path d="M12 112h70v8H12z"/><circle cx="95" cy="118" r="30"/><circle cx="285" cy="118" r="30"/><circle cx="235" cy="54" r="10"/></g></symbol>
+</defs></svg>
+
+<div class="hero" id="topo"><div class="wrap">
+  <div class="bar0"><b data-c="site.name">Adam J.</b><button class="tgl" id="tgl" type="button" aria-label="Alternar tema" data-c="theme.toggle">☾ Escuro / ☀ Claro</button></div>
+  <header>
+    <p class="lbl handle" data-c="hero.handle">@adamjeiel</p>
+    <h1 data-c="site.name">Adam J.</h1>
+    <div class="hero-row">
+      <p class="t quote" data-c="hero.quote">“Muito bom em criar problemas, melhor ainda em solucionar.”</p>
+      <p class="m intro"><span data-c="hero.intro">Trabalho na indústria. Desenho, escrevo e programo.</span><span class="cur"></span></p>
+    </div>
+  </header>
+</div></div>
+
+<main class="wrap">
+<section id="sobre" class="about">
+  <div class="rv">
+    <div class="bar bg-blue"></div><p class="lbl c-blue" data-c="about.label">Sobre</p>
+    <h2 class="h2" data-c="about.title">Sobre mim</h2>
+    <div class="chips" id="chips"><span class="chip bg-orange">Design</span><span class="chip bg-blue">Escrita</span><span class="chip bg-green">Programação</span><span class="chip bg-yellow">Indústria</span></div>
+  </div>
+  <div>
+    <p class="lead rv d1" data-c="about.lead">Sou trabalhador da indústria, e é de lá que vem o hábito de olhar para um problema até ele fazer sentido. [TEXTO REAL]</p>
+    <div class="cols rv d2" id="paras">
+      <p>Fora do currículo comum, faço design, escrevo e programo. Este site reúne o que não cabe numa folha A4. [TEXTO REAL: o que você faz.]</p>
+      <p>[TEXTO REAL: o que você busca, com quem gosta de trabalhar, como falar com você.]</p>
+    </div>
+  </div>
+</section>
+
+<section id="apps">
+  <div class="apps-head rv">
+    <div><div class="bar bg-orange"></div><p class="lbl c-orange" data-c="apps.label">Aplicativos</p><h2 class="h2" data-c="apps.title">O que eu programo</h2></div>
+    <div class="arrows"><button id="prev" type="button" aria-label="App anterior">←</button><button id="next" type="button" aria-label="Próximo app">→</button></div>
+  </div>
+  <div class="track rv" id="track" tabindex="0" aria-label="Aplicativos">
+    <article class="app"><div class="slot bg-blue">Print do app 01 (Mathix)</div>
+      <div class="app-info"><div><h3>Mathix</h3><p>[DESCRIÇÃO CURTA: uma ou duas frases sobre o app.]</p><span class="tag">[STACK]</span><span class="tag">[STACK]</span></div><a class="btn" href="https://github.com/adamjeiel/mathix">Ver no GitHub ↗</a></div></article>
+    <article class="app"><div class="slot bg-orange">Print do app 02</div>
+      <div class="app-info"><div><h3>[App 2]</h3><p>[DESCRIÇÃO CURTA]</p><span class="tag">[STACK]</span><span class="tag">[STACK]</span></div><a class="btn" href="https://github.com/adamjeiel">Ver no GitHub ↗</a></div></article>
+    <article class="app"><div class="slot bg-green">Print do app 03</div>
+      <div class="app-info"><div><h3>[App 3]</h3><p>[DESCRIÇÃO CURTA]</p><span class="tag">[STACK]</span><span class="tag">[STACK]</span></div><a class="btn" href="https://github.com/adamjeiel">Ver no GitHub ↗</a></div></article>
+  </div>
+</section>
+
+<section id="criar">
+  <div class="rv"><div class="bar bg-purple"></div><p class="lbl c-purple" data-c="creations.label">Design e escrita</p>
+  <h2 class="h2" data-c="creations.title">O que eu crio</h2></div>
+  <div class="gal">
+    <figure class="g7 rv"><div class="dslot ar43"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Piloto com capacete erguendo uma bandeira quadriculada, em duas cores"><g filter="url(#ph)" fill="currentColor">
+      <path d="M50 175C42 90 105 35 175 42C240 48 275 100 272 165L272 205L130 222C85 222 52 205 50 175Z"/><path d="M130 222L272 205L262 250L140 262Z" fill="url(#dots)"/><path d="M20 300L45 245C80 225 150 245 190 285L215 300Z"/><path d="M215 300L190 255L250 215L300 120L325 135L282 235L262 300Z"/><path d="M310 20L320 140" stroke="currentColor" stroke-width="6" fill="none"/><path d="M314 28C345 12 372 40 398 24V104C372 120 345 92 316 108Z" fill="url(#ck)"/>
+      <g class="s-bg2" fill="none"><path d="M58 135C110 95 205 85 270 118" stroke-width="9"/><path d="M54 158C110 125 205 118 272 145" stroke-width="5"/></g>
+      <path d="M200 120L272 120L272 170L215 170Z" class="f-bg2"/><path d="M212 130L262 130" stroke="currentColor" stroke-width="3"/><path d="M70 262l50-12l8 30l-50 12z" class="f-bg2"/><path d="M78 268l44-11M82 284l44-11" stroke="currentColor" stroke-width="4"/></g></svg></div><figcaption class="cap" data-c="creations.items.0.caption">Design · [legenda]</figcaption></figure>
+    <div class="g5 rv d15">
+      <figure><div class="dslot ar1610"><svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Carro de corrida em estêncil, em duas cores"><g filter="url(#ph)" color="currentColor"><use href="#car" x="50" y="62" width="290" height="116"/><path d="M350 92h50M358 112h42M350 132h50" stroke="currentColor" stroke-width="6" fill="none"/><rect y="190" width="400" height="44" fill="url(#dots)"/></g></svg></div><figcaption class="cap" data-c="creations.items.1.caption">Design · [legenda]</figcaption></figure>
+      <figure><div class="dslot ar1610" data-c="creations.items.2.placeholder">Escrita · capa ou trecho</div><figcaption class="cap"><span data-c="creations.items.2.caption">Escrita ·</span> <a href="#" data-c="creations.items.2.linkLabel" data-href="creations.items.2.url">[link, se houver] ↗</a></figcaption></figure>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="contato"><div class="wrap">
+  <div class="foot">
+    <div class="rv"><div class="bar bg-orange"></div><p class="lbl c-orange" data-c="contact.label">Contato</p>
+    <h2 class="h2" data-c="contact.title">Vamos conversar?</h2></div>
+    <div class="card rv d15">
+      <div><p class="t big" data-c="site.name">Adam J.</p><p class="sub" data-c="contact.subtitle">DESIGN · ESCRITA · PROGRAMAÇÃO</p></div>
+      <div class="m contacts">
+        <div><span>email</span><a href="mailto:" data-mail data-c="contact.email">[SEU E-MAIL]</a></div>
+        <div><span>github</span><a href="https://github.com/adamjeiel" data-c="contact.githubLabel" data-href="contact.githubUrl">github.com/adamjeiel</a></div>
+        <div><span>fone</span><b data-c="contact.phone">[TELEFONE / OPCIONAL]</b></div>
+      </div>
+    </div>
+  </div>
+  <p class="copy" data-c="contact.copyright">© 2026 Adam J.</p>
+</div></footer>
+
+</body>
+</html>

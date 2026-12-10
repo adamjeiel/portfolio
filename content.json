@@ -1,0 +1,96 @@
+{
+  "site": {
+    "title": "Adam J.",
+    "name": "Adam J.",
+    "lang": "pt-BR",
+    "description": "Site pessoal de Adam J.: trabalhador da indústria que faz design, escrita e programação."
+  },
+  "theme": {
+    "toggle": "☾ Escuro / ☀ Claro"
+  },
+  "hero": {
+    "handle": "@adamjeiel",
+    "quote": "“Muito bom em criar problemas, melhor ainda em solucionar.”",
+    "intro": "Trabalho na indústria. Desenho, escrevo e programo."
+  },
+  "about": {
+    "label": "Sobre",
+    "title": "Sobre mim",
+    "chips": [
+      { "label": "Design", "color": "orange" },
+      { "label": "Escrita", "color": "blue" },
+      { "label": "Programação", "color": "green" },
+      { "label": "Indústria", "color": "yellow" }
+    ],
+    "lead": "Sou trabalhador da indústria, e é de lá que vem o hábito de olhar para um problema até ele fazer sentido. [TEXTO REAL]",
+    "paragraphs": [
+      "Fora do currículo comum, faço design, escrevo e programo. Este site reúne o que não cabe numa folha A4. [TEXTO REAL: o que você faz.]",
+      "[TEXTO REAL: o que você busca, com quem gosta de trabalhar, como falar com você.]"
+    ]
+  },
+  "apps": {
+    "label": "Aplicativos",
+    "title": "O que eu programo",
+    "prevLabel": "App anterior",
+    "nextLabel": "Próximo app",
+    "items": [
+      {
+        "title": "Mathix",
+        "description": "[DESCRIÇÃO CURTA: uma ou duas frases sobre o app.]",
+        "tags": ["[STACK]", "[STACK]"],
+        "url": "https://github.com/adamjeiel/mathix",
+        "linkLabel": "Ver no GitHub ↗",
+        "color": "blue",
+        "image": "",
+        "imageAlt": "Print do app Mathix",
+        "placeholder": "Print do app 01 (Mathix)"
+      },
+      {
+        "title": "[App 2]",
+        "description": "[DESCRIÇÃO CURTA]",
+        "tags": ["[STACK]", "[STACK]"],
+        "url": "https://github.com/adamjeiel",
+        "linkLabel": "Ver no GitHub ↗",
+        "color": "orange",
+        "image": "",
+        "imageAlt": "Print do app 2",
+        "placeholder": "Print do app 02"
+      },
+      {
+        "title": "[App 3]",
+        "description": "[DESCRIÇÃO CURTA]",
+        "tags": ["[STACK]", "[STACK]"],
+        "url": "https://github.com/adamjeiel",
+        "linkLabel": "Ver no GitHub ↗",
+        "color": "green",
+        "image": "",
+        "imageAlt": "Print do app 3",
+        "placeholder": "Print do app 03"
+      }
+    ]
+  },
+  "creations": {
+    "label": "Design e escrita",
+    "title": "O que eu crio",
+    "items": [
+      { "caption": "Design · [legenda]" },
+      { "caption": "Design · [legenda]" },
+      {
+        "placeholder": "Escrita · capa ou trecho",
+        "caption": "Escrita ·",
+        "linkLabel": "[link, se houver] ↗",
+        "url": "#"
+      }
+    ]
+  },
+  "contact": {
+    "label": "Contato",
+    "title": "Vamos conversar?",
+    "subtitle": "DESIGN · ESCRITA · PROGRAMAÇÃO",
+    "email": "[SEU E-MAIL]",
+    "githubLabel": "github.com/adamjeiel",
+    "githubUrl": "https://github.com/adamjeiel",
+    "phone": "[TELEFONE / OPCIONAL]",
+    "copyright": "© 2026 Adam J."
+  }
+}
