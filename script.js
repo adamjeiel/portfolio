@@ -57,6 +57,7 @@
         var art = el('article', 'app');
         var slot = el('div', 'slot bg-' + color(a.color));
         if (a.image) {
+          slot.classList.add('has-img');
           var img = el('img');
           img.src = a.image; img.alt = a.imageAlt || a.title; img.loading = 'lazy';
           slot.appendChild(img);
