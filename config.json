@@ -1,0 +1,98 @@
+{
+  "identidade": {
+    "nome": "Adam J.",
+    "usuario": "adamjeiel",
+    "frase": "Desenvolvedor, designer e escritor. Construo coisas simples, úteis e bem acabadas.",
+    "resumo": "Crio aplicativos, interfaces e textos com foco em clareza e acessibilidade. Este portfólio reúne alguns dos meus projetos de código, design e escrita.",
+    "foto": "assets/img/sobre/adam-retrato.webp",
+    "fotoAlt": "Retrato de Adam J."
+  },
+  "tema": {
+    "padrao": "sistema",
+    "claro": {
+      "fundo": "#ffffff",
+      "superficie": "#f4f5f7",
+      "texto": "#14171a",
+      "textoSuave": "#5a6370",
+      "destaque": "#2f5bea",
+      "destaqueTexto": "#ffffff",
+      "borda": "#e1e4e8"
+    },
+    "escuro": {
+      "fundo": "#0e1116",
+      "superficie": "#171b22",
+      "texto": "#e8ebf0",
+      "textoSuave": "#9aa4b2",
+      "destaque": "#7b9cff",
+      "destaqueTexto": "#0e1116",
+      "borda": "#2a313c"
+    }
+  },
+  "navegacao": [
+    { "label": "Sobre", "link": "#sobre" },
+    { "label": "Apps", "link": "#apps" },
+    { "label": "Design", "link": "#design" },
+    { "label": "Escrita", "link": "#escrita" }
+  ],
+  "redes": [
+    { "nome": "GitHub", "url": "https://github.com/adamjeiel" },
+    { "nome": "LinkedIn", "url": "https://www.linkedin.com/in/adamjeiel" }
+  ],
+  "secoes": [
+    { "id": "hero", "titulo": "Início" },
+    { "id": "sobre", "titulo": "Sobre" },
+    { "id": "apps", "titulo": "Apps" },
+    { "id": "design", "titulo": "Design" },
+    { "id": "escrita", "titulo": "Escrita" }
+  ],
+  "apps": [
+    {
+      "nome": "Lista de Tarefas",
+      "imagem": "assets/img/apps/lista-tarefas-capa.webp",
+      "descricao": "Aplicativo web simples para organizar tarefas diárias, com armazenamento local e modo escuro.",
+      "stack": ["HTML", "CSS", "JavaScript"],
+      "github": "https://github.com/adamjeiel/lista-tarefas"
+    },
+    {
+      "nome": "Conversor de Unidades",
+      "imagem": "assets/img/apps/conversor-unidades-capa.webp",
+      "descricao": "Conversor rápido de unidades de medida, feito para funcionar offline em qualquer dispositivo.",
+      "stack": ["JavaScript", "PWA"],
+      "github": "https://github.com/adamjeiel/conversor-unidades"
+    }
+  ],
+  "design": [
+    {
+      "imagem": "assets/img/design/identidade-visual-01.webp",
+      "legenda": "Identidade visual para um projeto pessoal",
+      "link": "assets/img/design/identidade-visual-01.webp"
+    },
+    {
+      "imagem": "assets/img/design/cartaz-02.webp",
+      "legenda": "Cartaz tipográfico",
+      "link": "assets/img/design/cartaz-02.webp"
+    }
+  ],
+  "escrita": [
+    {
+      "titulo": "Por que sites simples ainda importam",
+      "legenda": "Ensaio sobre performance, acessibilidade e longevidade na web.",
+      "link": "https://exemplo.com/textos/sites-simples"
+    },
+    {
+      "titulo": "Notas sobre design de interfaces",
+      "legenda": "Anotações de estudo sobre hierarquia, ritmo e contraste.",
+      "link": "https://exemplo.com/textos/notas-design"
+    }
+  ],
+  "footer": {
+    "texto": "© {ano} Adam J. Todos os direitos reservados.",
+    "mostrarRedes": true
+  },
+  "seo": {
+    "titulo": "Adam J. — Portfólio",
+    "descricao": "Portfólio de Adam J.: apps, design e escrita.",
+    "ogImage": "assets/img/seo/og-image.png",
+    "url": "https://adamjeiel.github.io/portfolio/"
+  }
+}
