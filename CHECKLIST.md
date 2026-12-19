@@ -8,7 +8,7 @@ Marque cada item antes de fazer `git commit` / `git push`.
 - [ ] `content.json` é JSON válido (`python3 -m json.tool content.json`)
 - [ ] As seções aparecem: perfil, competências, projetos, indústria, artes e contato
 - [ ] O menu do topo leva a cada seção e marca a seção atual
-- [ ] Os botões Copiar e-mail e Baixar currículo funcionam
+- [ ] O botão Copiar e-mail funciona
 - [ ] O `index.html` carrega `styles.css` e não tem conteúdo escrito à mão (vem do `content.json`)
 
 ## 2. Links

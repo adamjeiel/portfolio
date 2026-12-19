@@ -107,10 +107,7 @@
     "openLabel": "Abrir",
     "subtitle": "DESIGN · ESCRITA · PROGRAMAÇÃO",
     "linkedinLabel": "linkedin.com/in/adamjdemetrio",
-    "linkedinUrl": "https://www.linkedin.com/in/adamjdemetrio",
-    "cvLabel": "Baixar currículo (PDF)",
-    "cvUrl": "Curriculum_BR.pdf",
-    "downloadLabel": "Baixar"
+    "linkedinUrl": "https://www.linkedin.com/in/adamjdemetrio"
   },
   "nav": [
     {
@@ -244,7 +241,6 @@
     "link": "Link",
     "backToTop": "Voltar ao topo ↑",
     "skip": "Pular para o conteúdo",
-    "linkedin": "LinkedIn",
-    "cv": "Currículo"
+    "linkedin": "LinkedIn"
   }
 }

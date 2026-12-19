@@ -13,7 +13,6 @@ portfolio/
 ├── content.json      # ÚNICA fonte de conteúdo (textos, competências, projetos, contato)
 ├── script.js         # script clássico: tema, preenche o HTML com o content.json
 ├── images/           # prints dos apps e pôsteres (ex.: images/mathix-screenshot.png)
-├── Curriculum_BR.pdf # currículo (botão de download no Contato)
 ├── components.js     # LEGADO (estilo antigo) — não é mais usado
 ├── config.json       # LEGADO (estilo antigo) — não é mais lido pelo site
 ├── README.md
@@ -68,7 +67,7 @@ Depois, siga o [`CHECKLIST.md`](CHECKLIST.md).
 | `apps` | projetos: `items` com `title`, `description`, `tags`, `url`, `image`, `imageAlt`, `placeholder` |
 | `industry` | atuação na indústria: `items` com `title`, `stat` (opcional) e `description` |
 | `creations` | rótulo, título e legendas dos trabalhos selecionados |
-| `contact` | e-mail, GitHub, LinkedIn, currículo (`cvUrl`), telefone (oculto se vazio ou começando com `[`) e copyright |
+| `contact` | e-mail, GitHub, LinkedIn, telefone (oculto se vazio ou começando com `[`) e copyright |
 
 Os pôsteres da seção **Artes** (GEN 4, PURE SPEED) e as ilustrações em SVG estão escritos direto no `index.html`; para trocar uma arte, edite o `<figure>` correspondente lá. Não deixe vírgula sobrando no fim de listas do JSON.
 

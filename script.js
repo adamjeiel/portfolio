@@ -49,8 +49,6 @@
       var md = document.querySelector('meta[name="description"]'); if (md) md.content = c.site.description;
       var og = document.querySelector('meta[property="og:description"]'); if (og) og.content = c.site.description;
     }
-    var cv = document.getElementById('row-cv');
-    if (cv) cv.hidden = !c.contact || !c.contact.cvUrl;
     var ph = document.getElementById('row-phone');
     if (ph) ph.hidden = !c.contact || !c.contact.phone || /^\[/.test(c.contact.phone);
 

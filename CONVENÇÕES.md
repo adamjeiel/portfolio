@@ -40,8 +40,8 @@ portfolio/
 │   ├── bitepoint-screenshot.png
 │   ├── gen4.png
 │   ├── pure-speed.png
+│   ├── cant-stop.webp
 │   └── <projeto>-<descricao>.webp
-├── Curriculum_BR.pdf
 ├── components.js           ← legado, não é usado
 ├── config.json             ← legado, não é lido pelo site
 ├── README.md
