@@ -9,14 +9,14 @@
 :root[data-theme="dark"]{--bg:#121211;--mid:#242321;--fg:#f0ede4;--fg3:#bdbaae}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
 body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.75 Lora,Georgia,'Times New Roman',serif}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
 a{color:var(--fg);text-underline-offset:3px;text-decoration-thickness:1.5px}
-a:hover{background:var(--fg);color:var(--bg)}
+@media (hover:hover){a:hover{background:var(--fg);color:var(--bg)}}
 :focus-visible{outline:3px solid var(--fg);outline-offset:3px}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:40;background:var(--fg);color:var(--bg);padding:8px 14px}
-.wrap{max-width:var(--max);margin:0;padding:0 40px 0 clamp(40px,9vw,160px)}
+.wrap{max-width:var(--max);margin:0;padding:0 max(40px,env(safe-area-inset-right)) 0 max(clamp(40px,9vw,160px),env(safe-area-inset-left))}
 .lbl{font:700 11px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;margin:0;color:var(--fg3)}
 h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:700;margin:0}
 h2{font-size:clamp(34px,4vw,52px);line-height:1.15;margin-top:10px}
@@ -26,13 +26,13 @@ h2{font-size:clamp(34px,4vw,52px);line-height:1.15;margin-top:10px}
 .brand{flex:none;display:flex;align-items:center;font:700 21px Lora,Georgia,serif;text-decoration:none;margin-right:20px}
 #nav{display:flex;flex:1;gap:2px;overflow-x:auto}
 #nav a{display:flex;align-items:center;padding:0 14px;font:600 13px var(--sans);letter-spacing:.02em;text-decoration:none;white-space:nowrap;border-bottom:4px solid transparent;margin-bottom:-2px}
-#nav a:hover{background:var(--mid);color:var(--fg)}
+@media (hover:hover){#nav a:hover{background:var(--mid);color:var(--fg)}}
 #nav a[aria-current],#nav a[aria-current]:hover{border-bottom-color:var(--fg);background:transparent;color:var(--fg)}
 .tgl{flex:none;align-self:center;font:600 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--fg);background:var(--bg);border:var(--b) solid var(--fg);padding:8px 14px;cursor:pointer}
-.tgl:hover{background:var(--fg);color:var(--bg)}
+@media (hover:hover){.tgl:hover{background:var(--fg);color:var(--bg)}}
 .btn{display:inline-block;font:600 13px var(--sans);letter-spacing:.04em;text-decoration:none;white-space:nowrap;background:var(--fg);color:var(--bg);border:var(--b) solid var(--fg);padding:13px 24px;cursor:pointer}
-.btn:hover{background:var(--bg);color:var(--fg)}
-.btn.ghost{background:transparent;color:var(--fg)}.btn.ghost:hover{background:var(--fg);color:var(--bg)}
+@media (hover:hover){.btn:hover{background:var(--bg);color:var(--fg)}}
+.btn.ghost{background:transparent;color:var(--fg)}@media (hover:hover){.btn.ghost:hover{background:var(--fg);color:var(--bg)}}
 .btn.sm{padding:7px 14px;font-size:12px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
 /* topo: dossiê em grade, foco no nome */
@@ -98,12 +98,12 @@ h2{font-size:clamp(34px,4vw,52px);line-height:1.15;margin-top:10px}
 .s-bg2{stroke:var(--mid)}.f-bg2{fill:var(--mid)}
 .cap{margin:10px 0 0;font-size:15px;line-height:1.5;color:var(--fg3)}
 /* contato: bloco invertido */
-#contato{margin-top:0;min-height:0;border-top:0;background:var(--fg);color:var(--bg);padding:120px 0 48px}
+#contato{margin-top:0;min-height:0;border-top:0;background:var(--fg);color:var(--bg);padding:120px 0 calc(48px + env(safe-area-inset-bottom,0px))}
 #contato .lbl,#contato .note{color:var(--bg)}
-#contato a{color:var(--bg)}#contato a:hover{background:var(--bg);color:var(--fg)}
+#contato a{color:var(--bg)}@media (hover:hover){#contato a:hover{background:var(--bg);color:var(--fg)}}
 #contato :focus-visible{outline-color:var(--bg)}
 #contato .btn{background:var(--bg);color:var(--fg);border-color:var(--bg)}
-#contato .btn:hover{background:var(--fg);color:var(--bg)}
+@media (hover:hover){#contato .btn:hover{background:var(--fg);color:var(--bg)}}
 .rows .r{display:grid;grid-template-columns:7em 1fr auto;gap:20px;align-items:center;padding:26px 0;border-top:1px solid var(--bg);word-break:break-all}
 .rows .r:last-child{border-bottom:1px solid var(--bg)}
 .acts{display:flex;gap:8px}
@@ -112,10 +112,31 @@ h2{font-size:clamp(34px,4vw,52px);line-height:1.15;margin-top:10px}
 /* telas menores */
 @media (max-width:900px){
   .split{grid-template-columns:1fr;gap:28px}.side{position:static}
-  .sec{padding:72px 0;min-height:0}#contato{padding:72px 0 40px}.ind>*{min-height:0;padding:28px}
+  .sec{padding:72px 0;min-height:0}#contato{padding:72px 0 calc(40px + env(safe-area-inset-bottom,0px))}.ind>*{min-height:0;padding:28px}
   .pb{grid-template-columns:1fr;gap:20px}.dossier>*{grid-column:1/-1}.dossier{min-height:0;grid-template-rows:none}
 }
 @media (max-width:640px){
-  .wrap{padding:0 20px}.brand{display:none}.dossier>*,.dossier>.s6,.dossier>.s7,.dossier>.s12{padding:18px 20px}.gal,.ind{grid-template-columns:1fr}
-  .rows .r{grid-template-columns:1fr;gap:8px}.pf{padding:18px}
+  .wrap{padding:0 20px}
+  html{scroll-padding-top:calc(112px + env(safe-area-inset-top,0px))}
+  /* topo em duas linhas: nome + tema, e o menu rolável logo abaixo */
+  .nav-grid{flex-wrap:wrap;gap:0;min-height:0}
+  .brand{margin:0;min-height:52px}
+  .tgl{margin-left:auto}
+  #nav{order:3;flex:0 0 100%;margin:0 -20px;padding:0 20px;gap:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #nav::-webkit-scrollbar{display:none}
+  #nav:not([data-end]){-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent)}
+  #nav a{min-height:46px;padding:0 14px}
+  #nav a:first-child{padding-left:0}
+  /* ficha do topo mais compacta: Identificador e Edição lado a lado */
+  .dossier>*,.dossier>.s6,.dossier>.s7,.dossier>.s12{padding:18px 20px}
+  .dossier>.s3{grid-column:span 6}
+  .gal,.ind{grid-template-columns:1fr}
+  .rows .r{grid-template-columns:1fr;gap:8px;word-break:normal;overflow-wrap:anywhere}.pf{padding:18px}
+}
+/* telas de toque: alvos com pelo menos 44 px */
+@media (pointer:coarse){
+  .tgl,.btn,.btn.sm{min-height:44px}
+  .btn,.btn.sm{display:inline-flex;align-items:center;justify-content:center}
+  #nav a{min-height:44px}
+  .dl dd a,.rows .r>a,.end a{display:inline-block;padding:10px 0}
 }

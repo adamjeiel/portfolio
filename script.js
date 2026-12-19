@@ -99,14 +99,36 @@
     var y = document.getElementById('year'); if (y) y.textContent = new Date().getFullYear();
   }
 
+  /* celular: o menu rola na horizontal; mantém o link atual à vista e esconde o degradê no fim */
+  function centerLink(a) {
+    var nav = document.getElementById('nav');
+    if (!nav || nav.scrollWidth <= nav.clientWidth) return;
+    nav.scrollTo({ left: a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' });
+  }
+  function navEdge() {
+    var nav = document.getElementById('nav');
+    if (nav) nav.toggleAttribute('data-end', nav.scrollLeft + nav.clientWidth >= nav.scrollWidth - 2);
+  }
+  /* cor da barra do navegador no celular acompanha o tema */
+  function themeColor() {
+    var m = document.querySelector('meta[name="theme-color"]');
+    var bg = getComputedStyle(root).getPropertyValue('--bg').trim();
+    if (m && bg) m.setAttribute('content', bg);
+  }
+
   /* marca no menu a seção visível */
   function watchSections() {
     var links = [].slice.call(document.querySelectorAll('#nav a'));
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (!e.isIntersecting) return;
+        if (e.target.id === 'topo') { /* no topo nenhum link fica ativo; menu volta ao início */
+          links.forEach(function (a) { a.removeAttribute('aria-current'); });
+          var nv = document.getElementById('nav'); if (nv) nv.scrollTo({ left: 0, behavior: 'smooth' });
+          return;
+        }
         links.forEach(function (a) {
-          if (a.getAttribute('href') === '#' + e.target.id) a.setAttribute('aria-current', 'true');
+          if (a.getAttribute('href') === '#' + e.target.id) { a.setAttribute('aria-current', 'true'); centerLink(a); }
           else a.removeAttribute('aria-current');
         });
       });
@@ -115,9 +137,14 @@
       var s = document.querySelector(a.getAttribute('href'));
       if (s) io.observe(s);
     });
+    var topo = document.getElementById('topo'); if (topo) io.observe(topo);
   }
 
-  function go(c) { hydrate(c); watchSections(); }
+  function go(c) {
+    hydrate(c); watchSections();
+    var nav = document.getElementById('nav');
+    if (nav) { nav.addEventListener('scroll', navEdge, { passive: true }); addEventListener('resize', navEdge); navEdge(); }
+  }
 
   document.addEventListener('DOMContentLoaded', function () {
     document.getElementById('tgl').addEventListener('click', function () {
@@ -125,7 +152,9 @@
                                     : matchMedia('(prefers-color-scheme:dark)').matches;
       root.dataset.theme = dark ? 'light' : 'dark';
       try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+      themeColor();
     });
+    themeColor();
 
     var copy = document.getElementById('copy');
     copy.addEventListener('click', function () {

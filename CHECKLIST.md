@@ -27,7 +27,9 @@ Marque cada item antes de fazer `git commit` / `git push`.
 
 ## 4. Mobile
 - [ ] Testei em largura ~375 px (DevTools → modo dispositivo) ou em um celular real
-- [ ] O menu do topo cabe na tela e os links são tocáveis
+- [ ] O topo mostra nome + tema e, abaixo, o menu rolável; o link da seção atual fica destacado e à vista
+- [ ] Ao tocar num link do menu, o título da seção não fica escondido atrás da barra
+- [ ] Botões e links têm pelo menos 44 px de altura (toque fácil) e nada "gruda" em hover depois do toque
 - [ ] Sem rolagem horizontal
 - [ ] Botões e links são fáceis de tocar
 
