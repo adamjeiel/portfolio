@@ -1,6 +1,6 @@
 # Portfólio — Adam J.
 
-Site estático (HTML + CSS + JavaScript puro, sem frameworks e sem build), com todo o conteúdo dirigido por um único arquivo: `config.json`.
+Site estático (HTML + CSS + JavaScript puro, sem frameworks e sem build), com todo o conteúdo dirigido por um único arquivo: `content.json`, e todo o visual em `styles.css`.
 
 > ⚠️ **`admin.html` é uma ferramenta apenas LOCAL.** Ela **não deve ser publicada** no GitHub Pages, na Vercel nem na Netlify. Veja a seção [Aviso sobre o admin.html](#️-aviso-sobre-o-adminhtml).
 
@@ -8,28 +8,31 @@ Site estático (HTML + CSS + JavaScript puro, sem frameworks e sem build), com t
 
 ```
 portfolio/
-├── index.html        # página principal (sem header/footer escritos à mão)
-├── config.json       # ÚNICA fonte de conteúdo, tema, menu, SEO...
-├── components.js     # módulo ES6: header, footer, tema, inicialização
-├── script.js         # monta a homepage a partir do config.json
-├── admin.html        # painel visual LOCAL (não publicar)
+├── index.html        # estrutura da página (seções com atributos data-c)
+├── styles.css        # TODO o visual (layout "dossiê", tema claro/escuro)
+├── content.json      # ÚNICA fonte de conteúdo (textos, competências, projetos, contato)
+├── script.js         # script clássico: tema, preenche o HTML com o content.json
+├── images/           # prints dos apps e pôsteres (ex.: images/mathix-screenshot.png)
+├── Curriculum_BR.pdf # currículo (botão de download no Contato)
+├── components.js     # LEGADO (estilo antigo) — não é mais usado
+├── config.json       # LEGADO (estilo antigo) — não é mais lido pelo site
 ├── README.md
 ├── CHECKLIST.md      # checklist pré-commit
 ├── CONVENÇÕES.md     # nomes de imagens e pastas
 ├── .gitignore        # contém "admin.html"
-└── assets/img/{sobre,apps,design,escrita,seo}/
+
 ```
 
 ## Como funciona
 
-1. `index.html` carrega `script.js` (`type="module"`).
-2. `script.js` chama `inicializar()` de `components.js`, que lê o `config.json`, aplica o tema (variáveis CSS no `:root`), o SEO, o header e o footer.
-3. `script.js` renderiza as seções na ordem de `config.secoes`.
-4. O tema claro/escuro é salvo no `localStorage` (chave `portfolio-tema`).
+1. `index.html` carrega `styles.css` e `script.js` (script clássico, sem módulos) no `<head>`.
+2. `script.js` aplica o tema salvo antes da primeira pintura, lê o `content.json` (`fetch`, ou `window.__CONTENT__` se embutido) e preenche os elementos com `data-c="caminho.no.json"` (`data-href` para links); monta também menu, competências, projetos e atuação na indústria.
+3. O tema claro/escuro usa o atributo `data-theme` no `<html>` (cores em `styles.css`) e é salvo no `localStorage` (chave `theme`, valores `light`/`dark`). Sem escolha salva, vale a preferência do sistema.
+4. Imagens: se `image` estiver vazio, o espaço de reserva (`placeholder`) aparece no lugar. Trechos entre `**asteriscos duplos**` nos parágrafos viram negrito.
 
 ## Testes locais
 
-Como o site usa módulos ES6 e `fetch('config.json')`, **abrir o `index.html` com duplo-clique não funciona** (o navegador bloqueia em `file://`). Sirva a pasta:
+Como o site usa módulos ES6 e `fetch('content.json')`, **abrir o `index.html` com duplo-clique não funciona** (o navegador bloqueia em `file://`). Sirva a pasta:
 
 ```bash
 # opção 1 — Python
@@ -43,43 +46,33 @@ Depois abra `http://localhost:8000`. No VS Code também serve a extensão *Live 
 
 Depois, siga o [`CHECKLIST.md`](CHECKLIST.md).
 
-## Fluxo de uso do `admin.html`
+## Como adicionar conteúdo
 
-O `admin.html` é um arquivo único (CSS + JS inline) e **funciona com duplo-clique**, sem servidor.
+1. Copie a imagem para `images/` (nomes em minúsculas e hífen, veja `CONVENÇÕES.md`).
+2. Edite o `content.json` apontando para ela (`image`, com caminho relativo, ex.: `images/lap-capa.webp`).
+3. Teste localmente (`python3 -m http.server 8000`), siga o `CHECKLIST.md` e faça o commit.
 
-1. Abra `admin.html` no navegador (duplo-clique).
-2. Clique em **Importar config.json** e escolha o `config.json` atual do projeto.
-   *(Se abrir via servidor local, ele carrega o `config.json` sozinho.)*
-3. Edite nas abas: Identidade, Tema, Navegação, Apps, Design/Escrita, Redes, SEO, Footer (e JSON bruto). O **preview ao vivo** fica ao lado.
-4. Clique em **Validar** para ver erros e avisos.
-5. Clique em **Exportar config.json** (baixa o arquivo).
-6. Substitua o `config.json` da pasta do projeto pelo arquivo baixado.
-7. Teste localmente, siga o `CHECKLIST.md` e faça o commit.
+> O `admin.html` foi removido do repositório e editava apenas o `config.json` legado; hoje a edição é direta no `content.json`.
 
-Detalhes úteis:
-- As edições são salvas automaticamente como **rascunho** no `localStorage` do navegador.
-- O navegador avisa se você tentar fechar a aba com **alterações não exportadas**.
-- **Resetar** descarta o rascunho (pede confirmação).
-- O admin só edita o `config.json`; **as imagens você copia manualmente** para `assets/img/...` (veja `CONVENÇÕES.md`).
-
-## Edição manual do `config.json`
+## Edição manual do `content.json`
 
 | Chave | O que controla |
 |---|---|
-| `identidade` | nome, usuário, frase, resumo, foto e `fotoAlt` |
-| `tema` | `padrao` (`claro`, `escuro` ou `sistema`) e cores hex de `claro` / `escuro` |
-| `navegacao` | itens do menu (`label` + `link`) |
-| `redes` | redes sociais (`nome` + `url`) |
-| `secoes` | **ordem** da homepage: `hero`, `sobre`, `apps`, `design`, `escrita` |
-| `apps` | nome, imagem, descrição, `stack` (lista), link do GitHub |
-| `design` | imagem, legenda e link |
-| `escrita` | título, legenda e link |
-| `footer` | texto (`{ano}` vira o ano atual) e `mostrarRedes` |
-| `seo` | título, descrição, `ogImage`, `url` do site |
+| `site` | título da aba, nome, idioma e descrição de SEO |
+| `theme` | texto do botão de tema |
+| `nav` | itens do menu do topo (`label` + `href`) |
+| `labels` | rótulos fixos da interface (Documento, Titular, E-mail, Voltar ao topo...) |
+| `hero` | `handle`, `tagline`, `headline`, `intro` e textos dos dois botões |
+| `about` | rótulo, título, `lead` e `paragraphs` (use `**texto**` para negrito) |
+| `skills` | `groups` (`title` + `items` com `name` e `level` opcional) |
+| `apps` | projetos: `items` com `title`, `description`, `tags`, `url`, `image`, `imageAlt`, `placeholder` |
+| `industry` | atuação na indústria: `items` com `title`, `stat` (opcional) e `description` |
+| `creations` | rótulo, título e legendas dos trabalhos selecionados |
+| `contact` | e-mail, GitHub, LinkedIn, currículo (`cvUrl`), telefone (oculto se vazio ou começando com `[`) e copyright |
 
-Para **reordenar** seções, troque a ordem dos itens em `secoes`. Para **ocultar** uma, remova o item. Não deixe vírgula sobrando no fim de listas (JSON não aceita).
+Os pôsteres da seção **Artes** (GEN 4, PURE SPEED) e as ilustrações em SVG estão escritos direto no `index.html`; para trocar uma arte, edite o `<figure>` correspondente lá. Não deixe vírgula sobrando no fim de listas do JSON.
 
-Cores do tema usam as chaves `fundo`, `superficie`, `texto`, `textoSuave`, `destaque`, `destaqueTexto` e `borda`; viram as variáveis CSS `--fundo`, `--superficie`, `--texto`, `--texto-suave`, etc.
+Para trocar cores, fontes e espaçamentos, edite o `styles.css` (variáveis no `:root`).
 
 ## Deploy
 
@@ -116,7 +109,7 @@ Cores do tema usam as chaves `fundo`, `superficie`, `texto`, `textoSuave`, `dest
    - Domínio raiz (apex): registros **A** para `185.199.108.153`, `185.199.109.153`, `185.199.110.153` e `185.199.111.153`.
    - Subdomínio `www`: registro **CNAME** apontando para `adamjeiel.github.io`.
 3. Aguarde a propagação e marque **Enforce HTTPS**.
-4. **Atualize `seo.url`** no `config.json` para o novo endereço.
+4. Se o endereço mudar, confira os caminhos relativos e a descrição em `site` no `content.json`.
 
 **Vercel / Netlify:** adicione o domínio no painel do projeto e siga as instruções de DNS exibidas.
 
@@ -127,10 +120,8 @@ Cores do tema usam as chaves `fundo`, `superficie`, `texto`, `textoSuave`, `dest
 | Página em branco ou "Não foi possível carregar o conteúdo" localmente | Você abriu por `file://`. Use `python3 -m http.server`. |
 | Imagem não aparece só no GitHub Pages | Diferença de maiúsculas/minúsculas no nome, caminho começando com `/` ou arquivo não commitado. |
 | Site não atualiza após o push | Aguarde ~1–2 min e force a atualização (Ctrl+Shift+R). Verifique a aba **Actions** do repositório. |
-| `config.json` quebra o site | JSON inválido (vírgula sobrando, aspas faltando). Valide no `admin.html`. |
-| Tema não muda ao editar `tema.padrao` | A escolha do visitante fica salva no `localStorage`; limpe-o (F12 → Application → Local Storage) ou teste em janela anônima. |
-| Link de compartilhamento sem imagem | `seo.ogImage` ausente ou `seo.url` incorreto. As redes sociais também guardam cache. |
-| Admin não carrega o `config.json` sozinho | Normal com duplo-clique (`file://`). Use **Importar config.json**. |
+| `content.json` quebra o site | JSON inválido (vírgula sobrando, aspas faltando). Valide em jsonlint.com ou com `python3 -m json.tool content.json`. |
+| Tema não muda ao editar o CSS | A escolha do visitante fica salva no `localStorage`; limpe-o (F12 → Application → Local Storage) ou teste em janela anônima. |
 
 ## ⚠️ Aviso sobre o `admin.html`
 

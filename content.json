@@ -3,65 +3,70 @@
     "title": "Adam J.",
     "name": "Adam J.",
     "lang": "pt-BR",
-    "description": "Adam's portfolio"
+    "description": "Adam J.: design, escrita e programação. Projetos e trabalhos além do currículo."
   },
   "theme": {
-    "toggle": "☾ Escuro / ☀ Claro"
+    "toggle": "Tema"
   },
   "hero": {
     "handle": "@adamjeiel",
-    "quote": "“Muito bom em criar problemas, melhor ainda em solucionar.”",
-    "intro": "O mais importante não é de onde saímos, e sim pra onde estamos indo."
+    "tagline": "Qualidade / Software / Design",
+    "headline": "Muito bom em causar problemas, melhor ainda resolvendo.",
+    "intro": "Projetos desenvolvidos pra resolver dores reais da minha rotina.",
+    "primaryCta": "Ver projetos",
+    "secondaryCta": "Fale comigo"
   },
   "about": {
-    "label": "Sobre",
-    "title": "Quem eu sou?",
-    "chips": [
-      { "label": "Design", "color": "orange" },
-      { "label": "Escrita", "color": "blue" },
-      { "label": "Programação", "color": "green" },
-      { "label": "Indústria", "color": "yellow" }
-    ],
-    "lead": "Não é só meu emprego que me define.",
+    "label": "Perfil",
+    "title": "Perfil",
+    "lead": "Nem tudo cabe no currículo.",
     "paragraphs": [
-      "Tem coisa que não cabe no currículo, no linkedin, nas conversas com os amigos, pra isso eu criei esse lugar. Tanta coisa que tenho interesse, que assisto, jogo, procuro, escuto, mas não falo. Tantas coisas que definem quem somos de verdade e acabam por não ser ditas.",
-      "Aqui é onde eu mostro as coisas que penso antes de dormir, que sonho nas soluções, as sarnas que procuro pra me coçar. Nada tem um objetivo estritamente prático, estético, comercial."
+      "Nem tudo que eu faço cabe na formalidade da indústria. Empresas tradicionais raramente querem saber quantos processos você consegue otimizar, que ferramentas de automação você domina ou se você sabe prever demanda. Querem que você faça o que foi pedido, e tá tudo bem. Só que eu nunca fui de ver um processo mal estruturado, enxergar a chance de melhorar e ficar quieto.",
+      "Os projetos desta página não vieram de um pedido de gerente nem de uma urgência. Vieram de problemas meus, daqueles que me fizeram parar e perguntar: **Qual é a melhor forma de resolver?**"
     ]
   },
   "apps": {
-    "label": "Aplicativos",
-    "title": "O que eu faço quando eu não preciso provar nada pra ninguém?",
-    "prevLabel": "App anterior",
-    "nextLabel": "Próximo app",
+    "label": "Projetos",
+    "title": "Projetos de software",
+    "note": "Desenvolvidos por iniciativa própria, sem cliente nem prazo. Representam o padrão de trabalho que eu mantenho quando ninguém está cobrando.",
     "items": [
       {
         "title": "Mathix",
-        "description": "Um app de notas para linux focado em matemática",
-        "tags": ["[PYTHON]", "[QT]"],
+        "description": "Um app de notas para Linux focado em matemática, pra escrever fórmulas e raciocínio sem brigar com a ferramenta.",
+        "tags": [
+          "PYTHON",
+          "QT"
+        ],
         "url": "https://github.com/adamjeiel/mathix",
-        "linkLabel": "Ver no GitHub ↗",
+        "linkLabel": "Ver no GitHub →",
         "color": "blue",
         "image": "images/mathix-screenshot.png",
-        "imageAlt": "Print do app Mathix",
+        "imageAlt": "Print do app Mathix: editor de notas em Markdown com prévia de fórmula LaTeX e painel de símbolos",
         "placeholder": "Print do app 01 (Mathix)"
       },
       {
-        "title": "Lap",
-        "description": "App de análise de laptime de simracing",
-        "tags": ["PYTHON", "[STACK]"],
-        "url": "https://github.com/adamjeiel",
-        "linkLabel": "Ver no GitHub ↗",
+        "title": "Bitepoint",
+        "description": "App de análise de laptime de simracing, pra enxergar em que parte da volta o tempo está sendo ganho ou perdido.",
+        "tags": [
+          "PYTHON",
+          "QT"
+        ],
+        "url": "https://github.com/adamjeiel/bitepoint",
+        "linkLabel": "Ver no GitHub →",
         "color": "orange",
-        "image": "",
-        "imageAlt": "Print do app 2",
+        "image": "images/bitepoint-screenshot.png",
+        "imageAlt": "Print do app Bitepoint: análise de volta com mapa de calor do circuito, deltas de tempo e análise por curva",
         "placeholder": "Print do app 02"
       },
       {
         "title": "[App 3]",
         "description": "[DESCRIÇÃO CURTA]",
-        "tags": ["[STACK]", "[STACK]"],
+        "tags": [
+          "[STACK]",
+          "[STACK]"
+        ],
         "url": "https://github.com/adamjeiel",
-        "linkLabel": "Ver no GitHub ↗",
+        "linkLabel": "Ver no GitHub →",
         "color": "green",
         "image": "",
         "imageAlt": "Print do app 3",
@@ -70,11 +75,15 @@
     ]
   },
   "creations": {
-    "label": "Design",
-    "title": "O que eu crio",
+    "label": "Artes",
+    "title": "Trabalhos selecionados",
     "items": [
-      { "caption": "Design · [legenda]" },
-      { "caption": "Design · [legenda]" },
+      {
+        "caption": "Design · [legenda]"
+      },
+      {
+        "caption": "Design · [legenda]"
+      },
       {
         "placeholder": "Escrita · capa ou trecho",
         "caption": "Escrita ·",
@@ -85,12 +94,157 @@
   },
   "contact": {
     "label": "Contato",
-    "title": "Vamos conversar?",
-    "subtitle": "DESIGN · ESCRITA · PROGRAMAÇÃO",
+    "title": "Contato",
+    "lead": "Para conversar sobre projetos e oportunidades, use um dos canais ao lado.",
     "email": "adamjdemetrio@gmail.com",
     "githubLabel": "github.com/adamjeiel",
     "githubUrl": "https://github.com/adamjeiel",
-    "phone": "[TELEFONE / OPCIONAL]",
-    "copyright": "© 2026 Adam J."
+    "phone": "[47 9 9224-6281]",
+    "copyright": "© 2026 Adam J.",
+    "writeLabel": "Enviar e-mail",
+    "copyLabel": "Copiar",
+    "copiedLabel": "Copiado",
+    "openLabel": "Abrir",
+    "subtitle": "DESIGN · ESCRITA · PROGRAMAÇÃO",
+    "linkedinLabel": "linkedin.com/in/adamjdemetrio",
+    "linkedinUrl": "https://www.linkedin.com/in/adamjdemetrio",
+    "cvLabel": "Baixar currículo (PDF)",
+    "cvUrl": "Curriculum_BR.pdf",
+    "downloadLabel": "Baixar"
+  },
+  "nav": [
+    {
+      "label": "Perfil",
+      "href": "#sobre"
+    },
+    {
+      "label": "Competências",
+      "href": "#competencias"
+    },
+    {
+      "label": "Projetos",
+      "href": "#projetos"
+    },
+    {
+      "label": "Indústria",
+      "href": "#industria"
+    },
+    {
+      "label": "Contato",
+      "href": "#contato"
+    }
+  ],
+  "skills": {
+    "label": "Competências",
+    "title": "Competências",
+    "note": "Conhecimentos técnicos",
+    "groups": [
+      {
+        "title": "Programação e ferramentas",
+        "items": [
+          {
+            "name": "Python"
+          },
+          {
+            "name": "C"
+          },
+          {
+            "name": "Git / GitHub"
+          },
+          {
+            "name": "Linux"
+          },
+          {
+            "name": "Excel avançado"
+          },
+          {
+            "name": "IA generativa aplicada a compras"
+          }
+        ]
+      },
+      {
+        "title": "Indústria",
+        "items": [
+          {
+            "name": "Sistemas ERP"
+          },
+          {
+            "name": "Processos de compra"
+          },
+          {
+            "name": "Gestão de estoque"
+          },
+          {
+            "name": "Processos de qualidade de material"
+          },
+          {
+            "name": "Válvulas industriais"
+          },
+          {
+            "name": "Metrologia dimensional"
+          }
+        ]
+      },
+      {
+        "title": "Idiomas",
+        "items": [
+          {
+            "name": "Português (Materna)"
+          },
+          {
+            "name": "Inglês (C1)"
+          },
+          {
+            "name": "Espanhol (B2/C1)"
+          }
+        ]
+      }
+    ]
+  },
+  "industry": {
+    "label": "Indústria",
+    "title": "Atuação na indústria",
+    "note": "Área de atuação profissional. Comecei como estagiário de compras e hoje cuido das categorias de válvulas e conexões. Cargos e períodos constam no currículo.",
+    "items": [
+      {
+        "title": "Sistemas ERP",
+        "stat": "Desde 2024",
+        "description": "Uso o ERP todo dia pra cotações, orçamentos, ordens de compra e transferências de estoque. Também ajudei a automatizar a criação padronizada de itens no sistema."
+      },
+      {
+        "title": "Processos de compra",
+        "stat": "+90 fornecedores · ~R$ 2,9 mi/ano",
+        "description": "Entre 20 e 30 pedidos por semana, e cada processo compara de 10 a 12 propostas. Cuido de estoque mínimo, aprovação, lançamento de notas e acompanho cada ordem da emissão até a inspeção no recebimento."
+      },
+      {
+        "title": "Gestão de estoque",
+        "stat": "+1.500 SKUs",
+        "description": "Entradas, saídas e níveis de estoque de válvulas e conexões, olhando consumo e ponto de reposição pra evitar tanto ruptura quanto excesso. O apoio vem de Excel avançado e dashboards que eu mesmo monto."
+      },
+      {
+        "title": "Processos de qualidade de material",
+        "stat": "Recebimento e inspeção",
+        "description": "Conferência de números de corrida, normas e certificados. Complementada por formação em metrologia dimensional e em válvulas industriais."
+      }
+    ]
+  },
+  "labels": {
+    "docKey": "Documento",
+    "docValue": "Portfólio profissional",
+    "handle": "Identificador",
+    "edition": "Edição",
+    "holder": "Titular",
+    "areas": "Áreas de atuação",
+    "statement": "Declaração",
+    "summary": "Resumo",
+    "email": "E-mail",
+    "github": "GitHub",
+    "phone": "Telefone",
+    "stack": "Stack",
+    "link": "Link",
+    "backToTop": "Voltar ao topo ↑",
+    "skip": "Pular para o conteúdo",
+    "linkedin": "LinkedIn",
+    "cv": "Currículo"
   }
 }

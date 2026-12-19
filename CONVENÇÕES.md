@@ -3,18 +3,19 @@
 ## Regras gerais de nomes de arquivos
 - Somente **minúsculas**, **números** e **hífen** (`-`). Sem espaços, acentos ou `_`.
 - Extensões em minúsculas: `.webp` (preferido), `.jpg`, `.png`, `.svg`.
-- O nome do arquivo precisa ser **idêntico** ao caminho escrito no `config.json` (o GitHub Pages diferencia maiúsculas de minúsculas).
-- Use sempre caminhos **relativos**: `assets/img/apps/...` — nunca `/assets/...`.
+- O nome do arquivo precisa ser **idêntico** ao caminho escrito no `content.json` (o GitHub Pages diferencia maiúsculas de minúsculas).
+- Use sempre caminhos **relativos**: `images/...` — nunca `/assets/...`.
 
 ## Padrão de nome das imagens
 
 ```
-assets/img/<secao>/<projeto>-<descricao>[-<nn>].<ext>
+images/<projeto>-<descricao>[-<nn>].<ext>
 ```
+
+> O site agora lê as imagens da pasta `images/` (ex.: `images/mathix-screenshot.png`). A estrutura antiga `assets/img/<secao>/` era do `config.json` legado e não é mais usada.
 
 | Parte | Significado | Exemplo |
 |---|---|---|
-| `<secao>` | pasta da seção do site | `apps`, `design`, `escrita`, `sobre`, `seo` |
 | `<projeto>` | nome curto do projeto/trabalho | `lista-tarefas` |
 | `<descricao>` | o que a imagem mostra | `capa`, `tela-inicial`, `logo` |
 | `-<nn>` | número sequencial (opcional) | `-01`, `-02` |
@@ -31,66 +32,55 @@ assets/img/<secao>/<projeto>-<descricao>[-<nn>].<ext>
 ```
 portfolio/
 ├── index.html
-├── config.json
-├── components.js
+├── styles.css
+├── content.json            ← ÚNICA fonte de conteúdo
 ├── script.js
-├── admin.html              ← SOMENTE LOCAL (não publicar)
+├── images/
+│   ├── mathix-screenshot.png
+│   ├── bitepoint-screenshot.png
+│   ├── gen4.png
+│   ├── pure-speed.png
+│   └── <projeto>-<descricao>.webp
+├── Curriculum_BR.pdf
+├── components.js           ← legado, não é usado
+├── config.json             ← legado, não é lido pelo site
 ├── README.md
 ├── CHECKLIST.md
 ├── CONVENÇÕES.md
-├── .gitignore              ← contém "admin.html"
-└── assets/
-    └── img/
-        ├── sobre/
-        │   └── adam-retrato.webp
-        ├── apps/
-        │   ├── lista-tarefas-capa.webp
-        │   └── conversor-unidades-capa.webp
-        ├── design/
-        │   ├── identidade-visual-01.webp
-        │   └── cartaz-02.webp
-        ├── escrita/
-        │   └── sites-simples-capa.webp
-        └── seo/
-            └── og-image.png
+└── .gitignore
 ```
 
 ## Exemplos práticos
 
 ### Novo app: "Meu Clima"
-1. Salve a capa em `assets/img/apps/meu-clima-capa.webp`.
-2. No `admin.html` → aba **Apps** → **Adicionar app**, ou direto no `config.json`:
+1. Salve a capa em `images/meu-clima-capa.webp`.
+2. Adicione um item em `apps.items` do `content.json`:
 
 ```json
 {
-  "nome": "Meu Clima",
-  "imagem": "assets/img/apps/meu-clima-capa.webp",
-  "descricao": "Previsão do tempo simples e rápida.",
-  "stack": ["JavaScript", "API REST"],
-  "github": "https://github.com/adamjeiel/meu-clima"
+  "title": "Meu Clima",
+  "description": "Previsão do tempo simples e rápida.",
+  "tags": ["JAVASCRIPT", "API REST"],
+  "url": "https://github.com/adamjeiel/meu-clima",
+  "linkLabel": "Ver no GitHub ↗",
+  "image": "images/meu-clima-capa.webp",
+  "imageAlt": "Print do app Meu Clima",
+  "placeholder": "Print do app Meu Clima"
 }
 ```
 
-### Novo trabalho de design
-Arquivo: `assets/img/design/embalagem-chocolate-03.webp`
-
-```json
-{
-  "imagem": "assets/img/design/embalagem-chocolate-03.webp",
-  "legenda": "Embalagem para uma linha de chocolates artesanais",
-  "link": "assets/img/design/embalagem-chocolate-03.webp"
-}
-```
+### Nova arte (seção "Trabalhos selecionados")
+Arquivo: `images/embalagem-chocolate.png`. Adicione um `<figure>` em `index.html`, dentro de `.gal`, seguindo o modelo dos pôsteres existentes (`<img src="images/..." alt="..." loading="lazy">` dentro de `.dslot`). Use `class="tall"` na figura e no `.dslot` para arte vertical. O `alt` descreve a imagem.
 
 ### Nomes: certo × errado
 | ❌ Evite | ✅ Use |
 |---|---|
 | `Foto Capa FINAL (2).JPG` | `meu-clima-capa.webp` |
 | `Logotipo_Versão_Nova.png` | `identidade-visual-01.png` |
-| `/assets/img/apps/x.webp` | `assets/img/apps/x.webp` |
+| `/images/x.webp` | `images/x.webp` |
 
 ## Outras convenções
-- **Legendas e `fotoAlt`** descrevem a imagem (viram texto alternativo para leitores de tela).
-- **Ids de seção** válidos: `hero`, `sobre`, `apps`, `design`, `escrita`.
-- **Cores** sempre em hexadecimal de 6 dígitos (`#rrggbb`).
+- **Legendas e `imageAlt`** descrevem a imagem (viram texto alternativo para leitores de tela).
+- **Seções** (ordem fixa, definida em `index.html`): topo, perfil, competências, projetos, indústria, artes e contato.
+- **Cores** do tema ficam em variáveis CSS no `styles.css`, em hexadecimal de 6 dígitos (`#rrggbb`).
 - **Commits** curtos e claros, ex.: `feat: adiciona app Meu Clima`, `fix: corrige link do GitHub`.

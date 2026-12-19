@@ -1,115 +1,148 @@
-/**
- * script.js — Preenche a homepage a partir do config.json.
- * As seções são renderizadas na ordem definida em config.secoes.
- */
-import { inicializar, el, link } from './components.js';
-
-/* ------------------------------------------------------------------ */
-/* Helpers                                                             */
-/* ------------------------------------------------------------------ */
-
-/** <img> com lazy-loading e fallback visual caso o arquivo não exista. */
-function imagem(src, alt, classe = '', prioridade = false) {
-  return el('img', {
-    class: classe,
-    src,
-    alt,
-    loading: prioridade ? 'eager' : 'lazy',
-    decoding: 'async',
-    onerror: (e) => e.target.classList.add('img-falhou'),
-  });
-}
-
-/** Estrutura padrão de uma seção com título acessível. */
-function secao(id, titulo, ...conteudo) {
-  const idTitulo = `titulo-${id}`;
-  return el('section', { id, class: 'secao', 'aria-labelledby': idTitulo },
-    el('h2', { id: idTitulo }, titulo),
-    ...conteudo);
-}
-
-/* ------------------------------------------------------------------ */
-/* Renderizadores de seção (um por id em config.secoes)                */
-/* ------------------------------------------------------------------ */
-
-const renderizadores = {
-  hero(config) {
-    const { nome, frase } = config.identidade;
-    return el('section', { id: 'topo', class: 'hero', 'aria-labelledby': 'titulo-hero' },
-      el('h1', { id: 'titulo-hero' }, nome),
-      el('p', { class: 'frase' }, frase),
-      el('ul', { class: 'redes', 'aria-label': 'Redes sociais' },
-        (config.redes ?? []).map((r) => el('li', {}, link(r.nome, r.url)))));
-  },
-
-  sobre(config, s) {
-    const { resumo, foto, fotoAlt, nome } = config.identidade;
-    return secao('sobre', s.titulo,
-      el('div', { class: 'sobre' },
-        foto ? imagem(foto, fotoAlt || `Foto de ${nome}`, 'retrato') : null,
-        el('p', {}, resumo)));
-  },
-
-  apps(config, s) {
-    const cartoes = (config.apps ?? []).map((app) =>
-      el('article', { class: 'cartao' },
-        imagem(app.imagem, `Captura de tela do app ${app.nome}`, 'cartao-img'),
-        el('div', { class: 'cartao-corpo' },
-          el('h3', {}, app.nome),
-          el('p', {}, app.descricao),
-          el('ul', { class: 'stack', 'aria-label': 'Tecnologias usadas' },
-            (app.stack ?? []).map((t) => el('li', {}, t))),
-          app.github
-            ? link('Ver no GitHub', app.github, 'botao')
-            : null)));
-    return secao('apps', s.titulo, el('div', { class: 'grade' }, cartoes));
-  },
-
-  design(config, s) {
-    const figuras = (config.design ?? []).map((item) => {
-      const img = imagem(item.imagem, item.legenda, 'figura-img');
-      return el('figure', { class: 'figura' },
-        item.link ? link(img, item.link, 'figura-link') : img,
-        el('figcaption', {}, item.legenda));
-    });
-    return secao('design', s.titulo, el('div', { class: 'grade' }, figuras));
-  },
-
-  escrita(config, s) {
-    const itens = (config.escrita ?? []).map((t) =>
-      el('li', { class: 'texto' },
-        el('h3', {}, t.link ? link(t.titulo, t.link) : t.titulo),
-        el('p', {}, t.legenda)));
-    return secao('escrita', s.titulo, el('ul', { class: 'lista-textos' }, itens));
-  },
-};
-
-/* ------------------------------------------------------------------ */
-/* Início                                                              */
-/* ------------------------------------------------------------------ */
-
-async function iniciar() {
-  const principal = document.getElementById('conteudo');
+/* Adam J. — script.js
+   Carregado no <head>: aplica a classe "js" e o tema salvo antes da primeira pintura.
+   Todo o texto vem do content.json (ou de window.__CONTENT__, se embutido). */
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  root.classList.add('js');
   try {
-    const config = await inicializar();
+    var saved = localStorage.getItem('theme');
+    if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
+  } catch (e) { /* storage indisponível: segue o tema do sistema */ }
 
-    const blocos = (config.secoes ?? []).map((s) => {
-      const render = renderizadores[s.id];
-      if (!render) {
-        console.warn(`Seção desconhecida no config.json: "${s.id}"`);
-        return null;
-      }
-      return render(config, s);
+  function get(o, p) { return p.split('.').reduce(function (a, k) { return a == null ? a : a[k]; }, o); }
+  function safeUrl(u) { return /^(https?:|mailto:|#|\/|\.)/i.test(u) ? u : '#'; }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  /* **trecho** vira <strong>; todo o resto continua texto puro */
+  function rich(tag, text) {
+    var n = el(tag);
+    String(text).split('**').forEach(function (part, i) {
+      if (!part) return;
+      if (i % 2) n.appendChild(el('strong', null, part)); else n.appendChild(document.createTextNode(part));
+    });
+    return n;
+  }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function fill(id, items) { var n = document.getElementById(id); if (n) n.replaceChildren.apply(n, items); }
+
+  var C = {};
+  function hydrate(c) {
+    C = c;
+    document.querySelectorAll('[data-c]').forEach(function (n) {
+      var v = get(c, n.dataset.c);
+      if (typeof v === 'string') n.textContent = v;
+    });
+    document.querySelectorAll('[data-href]').forEach(function (n) {
+      var v = get(c, n.dataset.href);
+      if (typeof v === 'string') n.setAttribute('href', safeUrl(v));
+    });
+    document.querySelectorAll('[data-mail]').forEach(function (n) {
+      if (c.contact && /@/.test(c.contact.email)) n.href = 'mailto:' + c.contact.email;
+    });
+    if (c.site && c.site.title) document.title = c.site.title;
+    if (c.site && c.site.description) {
+      var md = document.querySelector('meta[name="description"]'); if (md) md.content = c.site.description;
+      var og = document.querySelector('meta[property="og:description"]'); if (og) og.content = c.site.description;
+    }
+    var cv = document.getElementById('row-cv');
+    if (cv) cv.hidden = !c.contact || !c.contact.cvUrl;
+    var ph = document.getElementById('row-phone');
+    if (ph) ph.hidden = !c.contact || !c.contact.phone || /^\[/.test(c.contact.phone);
+
+    if (c.nav) fill('nav', c.nav.map(function (x) {
+      var a = el('a', null, x.label); a.href = safeUrl(x.href); return a;
+    }));
+    if (c.skills && c.skills.groups) fill('skills', c.skills.groups.map(function (g) {
+      var box = el('div', 'skgrp'), ul = el('ul');
+      box.appendChild(el('h3', null, g.title));
+      g.items.forEach(function (x) {
+        var li = el('li'); li.appendChild(el('span', 'nm', x.name));
+        if (x.level) { li.appendChild(el('span', 'ld')); li.appendChild(el('span', 'lv', x.level)); }
+        ul.appendChild(li);
+      });
+      box.appendChild(ul); return box;
+    }));
+    if (c.about && c.about.paragraphs) fill('paras', c.about.paragraphs.map(function (t) { return rich('p', t); }));
+    if (c.apps && c.apps.items) {
+      var total = c.apps.items.length;
+      fill('projs', c.apps.items.map(function (a, i) {
+        var art = el('article', 'proj');
+        var slot = el('div', 'slot');
+        if (a.image) {
+          slot.classList.add('has-img');
+          var img = el('img'); img.src = a.image; img.alt = a.imageAlt || a.title; img.loading = 'lazy';
+          slot.appendChild(img);
+        } else { slot.textContent = a.placeholder || ''; }
+        var f = el('div', 'pf'), b = el('div', 'pb'), dl = el('dl', 'dl');
+        f.appendChild(el('p', 'num', pad(i + 1) + ' / ' + pad(total)));
+        var pt = el('div', 'pt'); pt.appendChild(el('h3', null, a.title)); pt.appendChild(el('p', null, a.description)); b.appendChild(pt);
+        function row(k, v) { var r = el('div', 'r'); r.appendChild(el('dt', null, k)); var dd = el('dd'); dd.appendChild(v); r.appendChild(dd); dl.appendChild(r); }
+        row((c.labels && c.labels.stack) || 'Stack', document.createTextNode((a.tags || []).join(' / ')));
+        var link = el('a', null, a.linkLabel || 'Abrir →'); link.href = safeUrl(a.url || '#');
+        row((c.labels && c.labels.link) || 'Link', link);
+        b.appendChild(dl); f.appendChild(b);
+        art.appendChild(slot); art.appendChild(f);
+        return art;
+      }));
+    }
+    if (c.industry && c.industry.items) fill('ind', c.industry.items.map(function (x, i) {
+      var d = el('article');
+      d.appendChild(el('p', 'num', pad(i + 1)));
+      d.appendChild(el('h3', null, x.title));
+      if (x.stat) d.appendChild(el('p', 'stat', x.stat));
+      d.appendChild(el('p', null, x.description));
+      return d;
+    }));
+    var y = document.getElementById('year'); if (y) y.textContent = new Date().getFullYear();
+  }
+
+  /* marca no menu a seção visível */
+  function watchSections() {
+    var links = [].slice.call(document.querySelectorAll('#nav a'));
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) {
+          if (a.getAttribute('href') === '#' + e.target.id) a.setAttribute('aria-current', 'true');
+          else a.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-35% 0px -60% 0px' });
+    links.forEach(function (a) {
+      var s = document.querySelector(a.getAttribute('href'));
+      if (s) io.observe(s);
+    });
+  }
+
+  function go(c) { hydrate(c); watchSections(); }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    document.getElementById('tgl').addEventListener('click', function () {
+      var dark = root.dataset.theme ? root.dataset.theme === 'dark'
+                                    : matchMedia('(prefers-color-scheme:dark)').matches;
+      root.dataset.theme = dark ? 'light' : 'dark';
+      try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
     });
 
-    principal.replaceChildren(...blocos.filter(Boolean));
-  } catch (erro) {
-    console.error(erro);
-    principal.replaceChildren(
-      el('p', { class: 'erro', role: 'alert' },
-        'Não foi possível carregar o conteúdo. Se estiver testando localmente, ' +
-        'sirva a pasta com um servidor (ex.: python3 -m http.server).'));
-  }
-}
+    var copy = document.getElementById('copy');
+    copy.addEventListener('click', function () {
+      var mail = C.contact && C.contact.email; if (!mail) return;
+      var done = function () {
+        copy.textContent = C.contact.copiedLabel || 'Copiado';
+        setTimeout(function () { copy.textContent = C.contact.copyLabel || 'Copiar'; }, 2000);
+      };
+      try { navigator.clipboard.writeText(mail).then(done, function () {}); } catch (e) {}
+    });
 
-iniciar();
+    if (window.__CONTENT__) go(window.__CONTENT__);
+    else fetch('content.json', { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (c) { if (c) go(c); })
+      .catch(function () { /* sem conteúdo: mantém só a estrutura */ });
+  });
+})();
