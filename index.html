@@ -1,96 +1,35 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<title>Adam J.</title>
-<meta name="description" content="Adam J.: design, escrita e programação. Projetos e trabalhos além do currículo.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Adam J.">
-<meta property="og:description" content="Adam J.: design, escrita e programação. Projetos e trabalhos além do currículo.">
-<meta name="theme-color" content="#f7f6f1">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Adam Jeiel: os bastidores do currículo</title>
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfbf9">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141414">
+<meta name="description" content="Como Adam Jeiel resolve problemas: reposição de estoque, certificados de material, software próprio e pôsteres.">
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<script src="script.js"></script>
-</head>
-<body>
-<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
-<filter id="ph" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3"/></filter>
-<pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="currentColor"/></pattern>
-<!-- (defs "ph" e "dots" reconstruídos: o patch original não os incluía) -->
-<mask id="mc"><rect width="400" height="160" fill="#fff"/><g fill="none" stroke="#000" stroke-width="5"><circle cx="95" cy="118" r="19" stroke-width="6"/><circle cx="285" cy="118" r="19" stroke-width="6"/><path d="M128 84v26M232 62v20M60 98v14M300 40v10"/></g><g stroke="#fff" stroke-width="6"><path d="M95 94v48M71 118h48M285 94v48M261 118h48"/></g></mask>
-<symbol id="car" viewBox="0 0 400 160"><g fill="currentColor" mask="url(#mc)"><path d="M30 108L110 96L170 80L215 62H250L262 80L330 88V108Z"/><path d="M318 40h58v10h-58zM340 50h8v38h-8z"/><path d="M12 112h70v8H12z"/><circle cx="95" cy="118" r="30"/><circle cx="285" cy="118" r="30"/><circle cx="235" cy="54" r="10"/></g></symbol>
-</defs></svg>
-<a class="skip" href="#sobre" data-c="labels.skip">Pular para o conteúdo</a>
-
-<header class="topnav"><div class="wrap nav-grid">
-  <a class="brand" href="#topo" data-c="site.name">Adam J.</a>
-  <nav id="nav" aria-label="Seções"></nav>
-  <button class="tgl" id="tgl" type="button" aria-label="Alternar tema claro e escuro" data-c="theme.toggle">Tema</button>
-</div></header>
-
+<script src="script.js"></script></head><body>
+<header class="topnav"><div class="wrap nav-grid"><a class="brand" href="#topo">Adam J.</a><nav id="nav"><a href="#sobre">Perfil</a><a href="#industria">Indústria</a><a href="#mathix">Projetos</a><a href="#criacoes">Artes</a><a href="#contato">Contato</a></nav><button class="tgl" id="tgl" type="button">Tema</button></div></header>
 <div class="hero" id="topo"><div class="dossier">
-  <div class="s6"><span class="lbl k" data-c="labels.docKey">Documento</span><b data-c="labels.docValue">Portfólio profissional</b></div>
-  <div class="s3"><span class="lbl k" data-c="labels.handle">Identificador</span><b data-c="hero.handle">@adamjeiel</b></div>
-  <div class="s3"><span class="lbl k" data-c="labels.edition">Edição</span><b id="year">2026</b></div>
-  <div class="s12 name"><span class="lbl k" data-c="labels.holder">Titular</span><h1 data-c="site.name">Adam J.</h1></div>
-  <div class="s12"><span class="lbl k" data-c="labels.areas">Áreas de atuação</span><b data-c="hero.tagline"></b></div>
-  <div class="s7"><span class="lbl k" data-c="labels.statement">Declaração</span><p class="statement" data-c="hero.headline"></p></div>
-  <div class="s5"><span class="lbl k" data-c="labels.summary">Resumo</span><p class="intro" data-c="hero.intro"></p>
-    <div class="cta"><a class="btn" href="#projetos" data-c="hero.primaryCta">Ver projetos</a><a class="btn ghost" href="#contato" data-c="hero.secondaryCta">Fale comigo</a></div></div>
-</div></div>
-
-<main>
-<section id="sobre" class="sec"><div class="wrap split">
-  <div class="side"><p class="lbl">1 — <span data-c="about.label">Perfil</span></p><h2 data-c="about.title">Perfil</h2></div>
-  <div class="body"><p class="lead" data-c="about.lead"></p><div class="paras" id="paras"></div></div>
-</div></section>
-
-<section id="competencias" class="sec"><div class="wrap split">
-  <div class="side"><p class="lbl">2 — <span data-c="skills.label">Competências</span></p><h2 data-c="skills.title">Competências</h2><p class="note" data-c="skills.note"></p></div>
-  <div class="body skills" id="skills"></div>
-</div></section>
-
-<section id="projetos" class="sec"><div class="wrap split">
-  <div class="side"><p class="lbl">3 — <span data-c="apps.label">Projetos</span></p><h2 data-c="apps.title">Projetos</h2><p class="note" data-c="apps.note"></p></div>
-  <div class="body projs" id="projs"></div>
-</div></section>
-
-<section id="industria" class="sec"><div class="wrap split">
-  <div class="side"><p class="lbl">4 — <span data-c="industry.label">Indústria</span></p><h2 data-c="industry.title">Atuação na indústria</h2><p class="note" data-c="industry.note"></p></div>
-  <div class="body ind" id="ind"></div>
-</div></section>
-
-<section id="criacoes" class="sec"><div class="wrap split">
-  <div class="side"><p class="lbl">5 — <span data-c="creations.label">Artes</span></p><h2 data-c="creations.title">Trabalhos selecionados</h2></div>
-  <div class="body gal">
-    <div class="gcol">
-      <figure><div class="dslot"><img src="images/gen4.png" alt="Pôster técnico de um carro de Fórmula E Gen4 azul e amarelo, com o título GEN 4 e anotações de especificações ao redor" loading="lazy"></div></figure>
-      <figure class="tall"><div class="dslot tall"><img src="images/cant-stop.webp" alt="Pôster tipográfico com as palavras CAN'T e STOP; entre elas, um carro de corrida prateado visto de cima termina no guidão de uma bicicleta de pista" loading="lazy" width="1086" height="1448"></div></figure>
-    </div>
-    <div class="gcol">
-      <figure class="tall"><div class="dslot tall"><img src="images/pure-speed.png" alt="Pôster tipográfico com as palavras PURE e SPEED e uma bicicleta gravel coberta de lama ao centro" loading="lazy"></div></figure>
-      <figure><div class="dslot"><svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Carro de corrida em estêncil, em duas cores"><g filter="url(#ph)" color="currentColor"><use href="#car" x="50" y="62" width="290" height="116"/><path d="M350 92h50M358 112h42M350 132h50" stroke="currentColor" stroke-width="6" fill="none"/><rect y="190" width="400" height="44" fill="url(#dots)"/></g></svg></div><figcaption class="cap" data-c="creations.items.1.caption"></figcaption></figure>
-    </div>
-  </div>
-</div></section>
-</main>
-
-<footer id="contato" class="sec"><div class="wrap split">
-  <div class="side"><p class="lbl">6 — <span data-c="contact.label">Contato</span></p><h2 data-c="contact.title">Contato</h2><p class="note" data-c="contact.lead"></p></div>
-  <div class="body">
-    <div class="rows">
-      <div class="r"><span class="lbl" data-c="labels.email">E-mail</span><a href="mailto:" data-mail data-c="contact.email"></a>
-        <div class="acts"><a class="btn sm" href="mailto:" data-mail data-c="contact.writeLabel">Enviar e-mail</a><button class="btn sm" id="copy" type="button" data-c="contact.copyLabel">Copiar</button></div></div>
-      <div class="r"><span class="lbl" data-c="labels.github">GitHub</span><a href="https://github.com/adamjeiel" data-c="contact.githubLabel" data-href="contact.githubUrl"></a>
-        <div class="acts"><a class="btn sm" href="https://github.com/adamjeiel" data-c="contact.openLabel" data-href="contact.githubUrl">Abrir</a></div></div>
-      <div class="r"><span class="lbl" data-c="labels.linkedin">LinkedIn</span><a href="https://www.linkedin.com/in/adamjdemetrio" data-c="contact.linkedinLabel" data-href="contact.linkedinUrl"></a>
-        <div class="acts"><a class="btn sm" href="https://www.linkedin.com/in/adamjdemetrio" data-c="contact.openLabel" data-href="contact.linkedinUrl">Abrir</a></div></div>
-      <div class="r" id="row-phone"><span class="lbl" data-c="labels.phone">Telefone</span><span data-c="contact.phone"></span><div></div></div>
-    </div>
-    <div class="end"><span data-c="contact.copyright">© 2026 Adam J.</span><a href="#topo" data-c="labels.backToTop">Voltar ao topo ↑</a></div>
-  </div>
-</div></footer>
-</body>
-</html>
+<div class="s6"><span class="lbl k">Documento</span><b>Portfólio profissional</b></div><div class="s3"><span class="lbl k">Identificador</span><b>@adamjeiel</b></div><div class="s3"><span class="lbl k">Edição</span><b>2026</b></div>
+<div class="s12 name"><span class="lbl k">Titular</span><h1>Adam J.</h1></div>
+<div class="s12"><span class="lbl k">Áreas de atuação</span><b>Qualidade / Software / Design</b></div>
+<div class="s7"><span class="lbl k">Declaração</span><p class="statement">Muito bom em causar problemas, melhor ainda resolvendo.</p></div>
+<div class="s5"><span class="lbl k">Resumo</span><p class="intro">Projetos desenvolvidos pra resolver dores reais da minha rotina.</p><div class="cta"><a class="btn" href="#mathix">Ver projetos</a><a class="btn ghost" href="#contato">Fale comigo</a></div></div></div></div>
+<main><section id="sobre" class="sec"><div class="wrap split"><div class="side"><p class="lbl">1 — Perfil</p><h2>Perfil</h2></div><div class="body"><p class="lead">Nem tudo cabe no currículo.</p><p>Nem tudo que eu faço cabe na formalidade da indústria. Empresas tradicionais raramente querem saber quantos processos você consegue otimizar, que ferramentas de automação você domina ou se você sabe prever demanda. Querem que você faça o que foi pedido, e tá tudo bem. Só que eu nunca fui de ver um processo mal estruturado, enxergar a chance de melhorar e ficar quieto.</p><p>Os projetos desta página não vieram de um pedido de gerente nem de uma urgência. Vieram de problemas meus, daqueles que me fizeram parar e perguntar: <strong>Qual é a melhor forma de resolver?</strong></p><p class="lead">A ferramenta faz o trabalho repetitivo. A decisão que pode dar errado continua visível para quem responde por ela: na compra, no certificado e nas suas notas.</p></div></div></section><section id="industria" class="sec"><div class="wrap split"><div class="side"><p class="lbl">2 — Indústria</p><h2>Atuação na indústria</h2></div><div class="body"><h3>Quando a gaveta era o sistema</h3><p>A reposição dependia de olhar a gaveta e de uma média mensal por família. Só que a demanda é sazonal e muda de um tamanho para outro: a média da família esconde justamente o item que vai faltar.</p>
+<div class="two"><div><h3>Antes</h3><p>Conferência visual e uma média para a família inteira.</p></div><div><h3>Depois, construído com a equipe</h3><p>Estoque mínimo e ideal no ERP, consumo mensal por item e alerta do que está acabando.</p></div></div>
+<p>O alerta não compra sozinho. A quantidade ainda é analisada caso a caso, porque a demanda varia demais para uma regra fixa.</p><h3 class="sub">Do papel ao arquivo que se encontra</h3>
+<p>Um acervo de certificados de material em papel, grande demais para tratar à mão. Escrevi uma ferramenta em Python com OCR, e ela continua evoluindo.</p>
+<ol class="flow"><li>Lê o certificado em PDF</li><li>Extrai os números de corrida</li><li class="you"><strong>Uma pessoa revisa</strong> antes de gravar</li><li>Arquiva por SKU no servidor</li></ol>
+<p>O passo 3 é proposital. Um número de corrida lido errado quebra a rastreabilidade sem ninguém perceber, então o OCR propõe e a pessoa confirma.</p></div></div></section><section id="mathix" class="sec"><div class="wrap split"><div class="side"><p class="lbl">3 — Projetos</p><h2>Projetos de software</h2></div><div class="body"><h3>Mathix</h3><p>Escrever matemática no computador me fazia brigar com a ferramenta. A versão 1.0.0 saiu em dezembro de 2026, para Windows e Linux, com cerca de 700 funções de teste no repositório.</p>
+<p><a href="https://adamjeiel.github.io/mathix/">Conhecer o Mathix</a> · <a href="https://github.com/adamjeiel/mathix/releases/latest">Baixar</a> · <a href="https://github.com/adamjeiel/mathix">Código</a></p>
+<img class="shot" src="images/mathix.webp" alt="Mathix no tema claro Gruvbox" loading="lazy">
+<h3>Três decisões que definem o app</h3>
+<details open><summary>Como desenhar fórmulas sem embutir um navegador?</summary><p>Testei o mathtext, do Matplotlib, com 23 fórmulas típicas de engenharia. Ele desenhou 19, em cerca de 26 ms cada depois de aquecido. As 4 falhas (matrizes, casos, alinhamentos) eram o mesmo problema, uma grade, e viraram uma única etapa de layout própria. <a href="https://github.com/adamjeiel/mathix/blob/main/docs/decisions/0002-latex-rendering-engine.md">Ler o registro da decisão</a></p></details>
+<details><summary>Quem manda: o app ou o disco?</summary><p>O disco. As notas são arquivos Markdown em pastas comuns. Se os metadados do app discordarem do que está no disco, o disco vence. <a href="https://github.com/adamjeiel/mathix/blob/main/docs/decisions/0001-disk-is-source-of-truth.md">Ler o registro</a></p></details>
+<details><summary>O app pode corrigir meu texto sozinho?</summary><p>Só com permissão. Na primeira abertura ele pergunta se pode alinhar tabelas e consertar links de imagem. Pular conta como não.</p></details><h3 class="sub">Bitepoint</h3><p><strong>Em desenvolvimento.</strong> A estrutura, os contratos de dados e as primeiras funções de leitura estão no repositório. A análise e a interface ainda estão sendo construídas.</p>
+<div class="three"><div><h3>Referência realista</h3><p>Planejada como a mediana dos 10% melhores tempos, e não uma única volta perfeita.</p></div><div><h3>Comparar por distância</h3><p>As duas voltas alinhadas no mesmo ponto da pista, não no mesmo instante.</p></div><div><h3>Lógica separada da tela</h3><p>O cálculo não depende da interface, para poder ser testado sozinho.</p></div></div>
+<figure><img class="shot" src="images/bitepoint.webp" alt="Maquete do painel do Bitepoint com mapa de calor e tempos por curva" loading="lazy"><figcaption>Maquete da interface que quero alcançar. Os números são ilustrativos.</figcaption></figure>
+<a href="https://github.com/adamjeiel/bitepoint">Acompanhar o código</a></div></div></section><section id="criacoes" class="sec"><div class="wrap split"><div class="side"><p class="lbl">4 — Artes</p><h2>Trabalhos selecionados</h2></div><div class="body"><div class="gal"><div class="gcol"><figure><div class="dslot tall"><img src="images/gen4.webp" alt="Pôster técnico do carro de Fórmula E Gen4" loading="lazy"></div><figcaption>Gen 4</figcaption></figure><figure><div class="dslot tall"><img src="images/cant-stop.webp" alt="Pôster Can't Stop" loading="lazy"></div><figcaption>Can't Stop</figcaption></figure></div><div class="gcol"><figure><div class="dslot tall"><img src="images/pure-speed.webp" alt="Pôster Pure Speed com uma bicicleta gravel coberta de lama" loading="lazy"></div><figcaption>Pure Speed</figcaption></figure><figure><div class="dslot"><img src="images/poster-4.webp" alt="Quarto pôster" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>Espaço do pôster 4</span></div></figure></div></div></div></div></section></main><footer id="contato" class="sec"><div class="wrap split"><div class="side"><p class="lbl">5 — Contato</p><h2>Contato</h2><p class="note">Me conte qual processo incomoda. Falo português, inglês e espanhol.</p></div><div class="body"><div class="rows">
+<div class="r"><span class="lbl">E-mail</span><a href="mailto:adamjdemetrio@gmail.com">adamjdemetrio@gmail.com</a></div>
+<div class="r"><span class="lbl">GitHub</span><a href="https://github.com/adamjeiel">github.com/adamjeiel</a></div>
+<div class="r"><span class="lbl">LinkedIn</span><a href="https://www.linkedin.com/in/adamjdemetrio">linkedin.com/in/adamjdemetrio</a></div></div>
+<div class="end"><span>© 2026 Adam J.</span><a href="#topo">Voltar ao topo ↑</a></div></div></div></footer>
+</body></html>

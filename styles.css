@@ -1,12 +1,13 @@
 /* Tema e-ink corporativo: papel claro, tinta preta, títulos em serifa, rótulos em sans.
    Grade de relatório (título à esquerda, conteúdo à direita), linhas finas, sem animações. */
 :root{
-  --bg:#f7f6f1;--mid:#e6e3d8;--fg:#111;--fg3:#4a4842;--b:2px;--max:1320px;
+  color-scheme:light dark;
+  --bg:#fbfbf9;--mid:#ebebe6;--fg:#111;--fg3:#4a4842;--b:2px;--max:1320px;
   --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121211;--mid:#242321;--fg:#f0ede4;--fg3:#bdbaae}}
-:root[data-theme="dark"]{--bg:#121211;--mid:#242321;--fg:#f0ede4;--fg3:#bdbaae}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141414;--mid:#232323;--fg:#eeeeeb;--fg3:#bbbbb6}}
+:root[data-theme="dark"]{--bg:#141414;--mid:#232323;--fg:#eeeeeb;--fg3:#bbbbb6}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
@@ -140,3 +141,15 @@ h2{font-size:clamp(34px,4vw,52px);line-height:1.15;margin-top:10px}
   #nav a{min-height:44px}
   .dl dd a,.rows .r>a,.end a{display:inline-block;padding:10px 0}
 }
+body{font:17px/1.65 var(--sans)}
+.body{min-width:0}.body p{max-width:38em}.body h3{font-size:30px;line-height:1.2;margin:0 0 14px}.body>h3~h3,.sub{margin-top:72px}
+.lead,.statement{font-family:Lora,Georgia,serif}.body .lead{max-width:24em}
+img{max-width:100%;height:auto}.body .shot{display:block;width:100%;border:var(--b) solid var(--fg);margin:28px 0 8px}
+.two,.three,ol.flow{display:grid;gap:var(--b);background:var(--fg);border:var(--b) solid var(--fg);margin:28px 0;padding:0;list-style:none}
+.two{grid-template-columns:1fr 1fr}.three{grid-template-columns:repeat(3,1fr)}ol.flow{grid-template-columns:repeat(4,1fr);counter-reset:s}
+.two>*,.three>*,.flow li{background:var(--bg);padding:24px;min-width:0}.two h3,.three h3{font-size:21px}
+.flow li{counter-increment:s}.flow li::before{content:counter(s);display:block;font:700 36px Lora,serif}.flow .you{background:var(--fg);color:var(--bg)}
+figcaption{font-size:14px;color:var(--fg3);margin-top:8px}figure{margin:0}
+details{border-top:1px solid var(--fg);padding:18px 0}summary{cursor:pointer;font:700 21px Lora,serif}
+@media(max-width:900px){.two,.three,ol.flow{grid-template-columns:1fr}}
+:root[data-theme="light"]{color-scheme:light}:root[data-theme="dark"]{color-scheme:dark}
